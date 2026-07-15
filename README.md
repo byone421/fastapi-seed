@@ -10,7 +10,7 @@
 
 - Python 3.12.8
 - MySQL 8.0
-- Redis 5.0.14.1
+- Redis 7.0+
 
 主要 Python 依赖见 [requirements.txt](requirements.txt)：
 
@@ -22,13 +22,13 @@
 - uvicorn
 - pydantic-settings
 
-Redis 5.x 不支持 Redis 6 引入的 `HELLO` 命令，所以项目默认配置：
+项目默认使用 Redis 7.0+，并通过 `redis-py` 使用 RESP3 协议连接：
 
 ```env
-REDIS_PROTOCOL=2
+REDIS_PROTOCOL=3
 ```
 
-这样 `redis-py` 会使用 RESP2 协议连接 Redis，兼容 Redis 5.0.14.1。
+如果需要连接旧版 Redis，可以把 `REDIS_PROTOCOL` 改回 `2`。
 
 ## 功能特性
 
@@ -110,7 +110,7 @@ DATABASE_URL_PROD=mysql+asyncmy://root:root@127.0.0.1:3306/demo?charset=utf8mb4
 REDIS_URL_DEV=redis://127.0.0.1:6379/0
 REDIS_URL_TEST=redis://127.0.0.1:6379/0
 REDIS_URL_PROD=redis://127.0.0.1:6379/0
-REDIS_PROTOCOL=2
+REDIS_PROTOCOL=3
 TOKEN_EXPIRE_SECONDS=86400
 ```
 
@@ -250,6 +250,5 @@ logs/app.log
 
 - 当前 token 使用 UUID，适合作为种子项目示例
 - 当前密码未做哈希处理，正式项目应改成哈希存储
-- Redis 5.x 环境建议保持 `REDIS_PROTOCOL=2`
-- 如果部署到 Redis 6+，也可以继续使用 RESP2；需要 RESP3 时再改为 `REDIS_PROTOCOL=3`
-
+- 默认面向 Redis 7.0+，使用 `REDIS_PROTOCOL=3`
+- 如果需要兼容 Redis 5.x，可以改为 `REDIS_PROTOCOL=2`

@@ -119,8 +119,9 @@ def main() -> None:
     set_environment(args.env)
     global app
     app = create_app()
+    uvicorn_app = "src.main:app" if args.reload else app
     uvicorn.run(
-        app,
+        uvicorn_app,
         host=args.host,
         port=args.port,
         reload=args.reload,

@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     redis_url_dev: str = "redis://127.0.0.1:6379/0"
     redis_url_test: str = "redis://127.0.0.1:6379/0"
     redis_url_prod: str = "redis://127.0.0.1:6379/0"
-    redis_protocol: int = 2
+    redis_protocol: int = 3
     token_expire_seconds: int = 24 * 60 * 60
 
     log_level: str = "INFO"
@@ -54,7 +54,7 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    return Settings(_env_file=os.getenv("ENV_FILE", ".env"))
 
 
 def reset_settings_cache() -> None:
